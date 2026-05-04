@@ -2,9 +2,11 @@ import { useRef, useEffect, useState, type FC } from "react";
 import { Viewer } from "cesium";
 import type { Viewer as CesiumViewerType } from "cesium";
 import "cesium/Build/Cesium/Widgets/widgets.css";
-import { DEFAULT_VIEWER_OPTIONS, initializeCesiumIon } from "../../config/cesium";
+import {
+  DEFAULT_VIEWER_OPTIONS,
+  initializeCesiumIon,
+} from "../../config/cesium";
 import { CesiumContext } from "../../hooks/useCesium";
-import "./CesiumViewer.css";
 
 interface CesiumViewerProps {
   viewerOptions?: Partial<CesiumViewerType.ConstructorOptions>;
@@ -57,7 +59,7 @@ const CesiumViewer: FC<CesiumViewerProps> = ({
     <CesiumContext.Provider value={{ viewer }}>
       <div
         ref={containerRef}
-        className={`cesium-viewer-container ${className}`}
+        className={`absolute top-0 left-0 w-full h-full overflow-hidden ${className}`}
       />
     </CesiumContext.Provider>
   );
