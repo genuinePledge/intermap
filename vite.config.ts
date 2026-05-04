@@ -1,12 +1,39 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { viteStaticCopy } from "vite-plugin-static-copy";
 
 // @ts-expect-error process is a nodejs global
 const host = process.env.TAURI_DEV_HOST;
 
 // https://vite.dev/config/
 export default defineConfig(async () => ({
-  plugins: [react()],
+  plugins: [
+    react(),
+    viteStaticCopy({
+      targets: [
+        {
+          src: "node_modules/cesium/Build/Cesium/Workers/**",
+          dest: "cesium/Workers",
+          rename: { stripBase: 5 },
+        },
+        {
+          src: "node_modules/cesium/Build/Cesium/Assets/**",
+          dest: "cesium/Assets",
+          rename: { stripBase: 5 },
+        },
+        {
+          src: "node_modules/cesium/Build/Cesium/Widgets/**",
+          dest: "cesium/Widgets",
+          rename: { stripBase: 5 },
+        },
+        {
+          src: "node_modules/cesium/Build/Cesium/ThirdParty/**",
+          dest: "cesium/ThirdParty",
+          rename: { stripBase: 5 },
+        },
+      ],
+    }),
+  ],
 
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
   //
@@ -28,5 +55,9 @@ export default defineConfig(async () => ({
       // 3. tell Vite to ignore watching `src-tauri`
       ignored: ["**/src-tauri/**"],
     },
+  },
+
+  define: {
+    CESIUM_BASE_URL: JSON.stringify("/cesium/"),
   },
 }));
